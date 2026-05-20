@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple Shop</title>
+    <style>
+        /* --- CSS STYLES (Design) --- */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Header */
+        header {
+            background-color: #333;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffeb3b;
+        }
+
+        .cart-info {
+            background-color: #ffeb3b;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-details {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+        }
+
+        .product-price {
+            color: #2ecc71;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .btn-add {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+
+        .btn-add:hover {
+            background-color: #2980b9;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">MyShop</div>
+        <div class="cart-info">Cart: <span id="cart-count">0</span> items</div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1>Mga Produkto</h1>
+        <div id="product-list" class="product-grid">
+            <!-- Dito lalabas ang mga products via JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+
+        // 1. Define the products data (May tunay na picture na)
+        const products = [
+            {
+                id: 1,
+                name: "Cotton White Shirt",
+                price: 850,
+                image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400" 
+            },
+            {
+                id: 2,
+                name: "Running Shoes",
+                price: 2500,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"
+            },
+            {
+                id: 3,
+                name: "Blue Denim Jeans",
+                price: 1200,
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400"
+            },
+            {
+                id: 4,
+                name: "Leather Bag",
+                price: 3500,
+                image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400"
+            },
+            {
+                id: 5,
+                name: "Wrist Watch",
+                price: 5000,
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
+            },
+            {
+                id: 6,
+                name: "Sunglasses",
+                price: 450,
+                image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400"
+            },
+            {
+                id: 7,
+                name: "Headphones",
+                price: 2800,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
+            },
+            {
+                id: 8,
+                name: "Caps Hat",
+                price: 350,
+                image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400"
+            }
+        ];
+
+        // 2. Variables
+        let cartCount = 0;
+        const productListContainer = document.getElementById('product-list');
+        const cartCountSpan = document.getElementById('cart-count');
+
+        // 3. Function to display products on screen
+        function renderProducts() {
+            productListContainer.innerHTML = ''; // Clear container first
+
+            products.forEach(product => {
+                // Create HTML for each card
+                const productHTML = `
+                    <div class="product-card">
+                        <img src="${product.image}" alt="${product.name}" class="product-img">
+                        <div class="product-details">
+                            <h3 class="product-name">${product.name}</h3>
+                            <div class="product-price">₱${product.price.toLocaleString()}</div>
+                            <button class="btn-add" onclick="addToCart('${product.name}')">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productListContainer.innerHTML += productHTML;
+            });
+        }
+
+        // 4. Function to add item to cart
+        function addToCart(itemName) {
+            cartCount++;
+            cartCountSpan.innerText = cartCount; // Update the number header
+            alert(itemName + " added to cart!"); // Pop up message
+        }
+
+        // 5. Run the render function when page loads
+        renderProducts();
+
+    </script>
+</body>
+</html>
